@@ -1,0 +1,1009 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark: #1a3a2a;
+    --green-mid: #2d6a4f;
+    --green-light: #52b788;
+    --green-pale: #d8f3dc;
+    --green-subtle: #f0faf2;
+    --amber: #e9c46a;
+    --amber-dark: #f4a261;
+    --red-soft: #e76f51;
+    --cream: #fdfaf4;
+    --text-dark: #1a2e1f;
+    --text-mid: #4a6355;
+    --text-light: #8aaa95;
+    --border: rgba(45,106,79,0.12);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* NAVBAR */
+  nav {
+    background: var(--green-dark);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-logo {
+    width: 36px;
+    height: 36px;
+    background: var(--green-light);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-logo svg { width: 22px; height: 22px; }
+
+  .nav-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-title span { color: var(--green-light); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .nav-links a:hover, .nav-links a.active {
+    color: #fff;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .nav-links a.active { color: var(--green-light); }
+
+  .nav-badge {
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-left: 4px;
+  }
+
+  /* HERO STRIP */
+  .hero-strip {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-strip::before {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 300px; height: 300px;
+    background: rgba(82,183,136,0.08);
+    border-radius: 50%;
+  }
+
+  .hero-strip::after {
+    content: '';
+    position: absolute;
+    right: 80px; bottom: -80px;
+    width: 200px; height: 200px;
+    background: rgba(82,183,136,0.05);
+    border-radius: 50%;
+  }
+
+  .hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  .hero-text p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--green-light);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+  }
+
+  /* MAIN LAYOUT */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    border: 0.5px solid var(--border);
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 1.25rem 1.5rem 1rem;
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--green-subtle);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .card-icon svg { width: 16px; height: 16px; color: var(--green-mid); }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+
+  .card-subtitle {
+    font-size: 12px;
+    color: var(--text-light);
+    font-weight: 300;
+    margin-top: 2px;
+  }
+
+  /* UPLOAD CARD */
+  .upload-zone {
+    margin: 1.5rem;
+    border: 2px dashed rgba(45,106,79,0.25);
+    border-radius: 12px;
+    padding: 2.5rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--green-subtle);
+    position: relative;
+  }
+
+  .upload-zone:hover {
+    border-color: var(--green-light);
+    background: var(--green-pale);
+  }
+
+  .upload-icon-wrap {
+    width: 56px;
+    height: 56px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    border: 0.5px solid var(--border);
+  }
+
+  .upload-zone h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+
+  .upload-zone p {
+    font-size: 12px;
+    color: var(--text-light);
+    font-weight: 300;
+    margin-bottom: 1.25rem;
+  }
+
+  .btn-upload {
+    background: var(--green-mid);
+    color: #fff;
+    border: none;
+    padding: 9px 24px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+
+  .btn-upload:hover { background: var(--green-dark); }
+
+  /* IMAGE PREVIEW */
+  .preview-area {
+    margin: 0 1.5rem 1.5rem;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 0.5px solid var(--border);
+    display: none;
+  }
+
+  .preview-area.show { display: block; }
+
+  .preview-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    background: var(--green-pale);
+  }
+
+  .preview-placeholder {
+    width: 100%;
+    height: 220px;
+    background: var(--green-pale);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .preview-placeholder span {
+    font-size: 12px;
+    color: var(--text-light);
+  }
+
+  .preview-meta {
+    padding: 10px 14px;
+    background: var(--green-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .preview-meta span {
+    font-size: 12px;
+    color: var(--text-mid);
+  }
+
+  .btn-analyze {
+    background: var(--green-mid);
+    color: #fff;
+    border: none;
+    padding: 7px 18px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* MODEL SELECTOR */
+  .model-selector {
+    padding: 1rem 1.5rem 1.5rem;
+    display: flex;
+    gap: 8px;
+  }
+
+  .model-chip {
+    flex: 1;
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .model-chip.active {
+    background: var(--green-subtle);
+    border-color: var(--green-mid);
+  }
+
+  .model-chip-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+
+  .model-chip-desc {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  .model-chip.active .model-chip-name { color: var(--green-mid); }
+
+  /* RESULT CARD */
+  .result-card { grid-column: span 2; }
+
+  .disease-result {
+    padding: 1.5rem;
+  }
+
+  .result-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-light);
+  }
+
+  .result-empty p { font-size: 14px; margin-top: 8px; font-weight: 300; }
+
+  .result-content { display: none; }
+  .result-content.show { display: block; }
+
+  .disease-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+  }
+
+  .disease-name-wrap { flex: 1; }
+
+  .disease-label {
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+
+  .disease-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+
+  .disease-latin {
+    font-size: 13px;
+    color: var(--text-light);
+    font-style: italic;
+  }
+
+  .confidence-wrap {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .confidence-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--green-mid);
+    line-height: 1;
+  }
+
+  .confidence-label {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  .confidence-bar {
+    height: 4px;
+    background: var(--green-pale);
+    border-radius: 2px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+
+  .confidence-fill {
+    height: 100%;
+    background: var(--green-light);
+    border-radius: 2px;
+    width: 85%;
+  }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .result-section {
+    background: var(--green-subtle);
+    border-radius: 12px;
+    padding: 1.25rem;
+    border: 0.5px solid var(--border);
+  }
+
+  .result-section-title {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--green-mid);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .result-section-title::before {
+    content: '';
+    width: 3px;
+    height: 12px;
+    background: var(--green-light);
+    border-radius: 2px;
+    display: block;
+  }
+
+  .result-section p {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .treatment-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .treatment-list li {
+    font-size: 13px;
+    color: var(--text-mid);
+    font-weight: 300;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .treatment-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 5px;
+    height: 5px;
+    background: var(--green-light);
+    border-radius: 50%;
+  }
+
+  .severity-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .severity-high { background: #fde8e0; color: #c1440e; }
+  .severity-med  { background: #fef3d0; color: #9a6700; }
+  .severity-low  { background: var(--green-pale); color: var(--green-mid); }
+
+  /* TOP PREDICTIONS */
+  .top-preds {
+    padding: 0 1.5rem 1.5rem;
+  }
+
+  .top-preds-title {
+    font-size: 12px;
+    color: var(--text-light);
+    font-weight: 400;
+    margin-bottom: 10px;
+  }
+
+  .pred-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .pred-name {
+    font-size: 12px;
+    color: var(--text-mid);
+    width: 180px;
+    flex-shrink: 0;
+  }
+
+  .pred-bar-wrap {
+    flex: 1;
+    height: 6px;
+    background: var(--green-pale);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .pred-bar { height: 100%; border-radius: 3px; background: var(--green-light); }
+
+  .pred-pct {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-mid);
+    width: 38px;
+    text-align: right;
+  }
+
+  /* HISTORY */
+  .history-card { grid-column: span 2; }
+
+  .history-list { padding: 0 1.5rem 1.5rem; }
+
+  .history-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .history-item:last-child { border-bottom: none; }
+
+  .history-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    background: var(--green-pale);
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .history-info { flex: 1; }
+
+  .history-disease {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+
+  .history-time {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  .history-conf {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--green-mid);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--green-dark);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 12px;
+    font-weight: 300;
+    margin-top: 2rem;
+  }
+
+  footer span { color: var(--green-light); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .main { grid-template-columns: 1fr; }
+    .result-card, .history-card { grid-column: span 1; }
+    .result-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    .nav-links { display: none; }
+    .hero-text h1 { font-size: 22px; }
+  }
+
+  /* DEMO INTERACTION */
+  .demo-btn {
+    background: var(--amber);
+    color: var(--green-dark);
+    border: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    margin-left: auto;
+  }
+
+  .loading-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.85);
+    border-radius: 12px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--green-mid);
+    font-weight: 500;
+  }
+
+  .loading-overlay.show { display: flex; }
+
+  .spinner {
+    width: 28px; height: 28px;
+    border: 2.5px solid var(--green-pale);
+    border-top-color: var(--green-mid);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+        <path d="M12 2C6 2 3 7 3 12c0 3 1.5 5.5 4 7"/>
+        <path d="M12 2c6 0 9 5 9 10 0 3-1.5 5.5-4 7"/>
+        <path d="M12 2v20"/>
+        <path d="M8 6c0 4 4 6 4 6s4-2 4-6"/>
+      </svg>
+    </div>
+    <span class="nav-title">Paddy<span>Kaji</span></span>
+  </div>
+  <div class="nav-links">
+    <a class="active">Beranda</a>
+    <a>Deteksi</a>
+    <a>Riwayat</a>
+    <a>Tentang <span class="nav-badge">v2.0</span></a>
+    <a>Panduan</a>
+  </div>
+</nav>
+
+<div class="hero-strip">
+  <div class="hero-text">
+    <h1>Deteksi Penyakit Padi<br>Berbasis Kecerdasan Buatan</h1>
+    <p>Upload foto daun padi — sistem akan mendiagnosis penyakit secara otomatis</p>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-val">8</span>
+      <span class="stat-label">Jenis penyakit</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val">95%</span>
+      <span class="stat-label">Akurasi Model 1</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val">72%</span>
+      <span class="stat-label">Akurasi Model 2</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val">2</span>
+      <span class="stat-label">Model tersedia</span>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- UPLOAD -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+      </div>
+      <div>
+        <div class="card-title">Upload Gambar</div>
+        <div class="card-subtitle">JPG, PNG, WEBP — maks. 10MB</div>
+      </div>
+      <button class="demo-btn" onclick="showDemo()">Coba Demo</button>
+    </div>
+
+    <div id="uploadZone" class="upload-zone" onclick="document.getElementById('fileInput').click()">
+      <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        Menganalisis gambar...
+      </div>
+      <div class="upload-icon-wrap">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </div>
+      <h3>Tarik & lepas gambar di sini</h3>
+      <p>atau klik tombol di bawah untuk memilih file</p>
+      <button class="btn-upload" onclick="event.stopPropagation(); document.getElementById('fileInput').click()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+        </svg>
+        Pilih Gambar
+      </button>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleFile(event)">
+
+    <div class="preview-area" id="previewArea">
+      <div class="preview-placeholder" id="previewPlaceholder">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8aaa95" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+        <span>Preview gambar</span>
+      </div>
+      <img id="previewImg" class="preview-img" style="display:none" alt="preview"/>
+      <div class="preview-meta">
+        <span id="previewName">daun_padi.jpg</span>
+        <button class="btn-analyze" onclick="runAnalysis()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          Analisis Sekarang
+        </button>
+      </div>
+    </div>
+
+    <div class="model-selector">
+      <div class="model-chip active" id="chip1" onclick="selectModel(1)">
+        <div class="model-chip-name">Model 1 — MobileNetV2</div>
+        <div class="model-chip-desc">Foto lapangan · 10 kelas · 95% akurasi</div>
+      </div>
+      <div class="model-chip" id="chip2" onclick="selectModel(2)">
+        <div class="model-chip-name">Model 2 — EfficientNetB0</div>
+        <div class="model-chip-desc">Close-up daun · 8 kelas · 72% akurasi</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP PREDICTIONS -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+      </div>
+      <div>
+        <div class="card-title">Probabilitas Deteksi</div>
+        <div class="card-subtitle">Top 5 prediksi model</div>
+      </div>
+    </div>
+    <div class="top-preds" id="topPreds">
+      <p class="top-preds-title">Belum ada gambar yang dianalisis</p>
+      <div id="predBars" style="display:none">
+        <div class="pred-row"><span class="pred-name">Brown Spot</span><div class="pred-bar-wrap"><div class="pred-bar" style="width:85%"></div></div><span class="pred-pct">85%</span></div>
+        <div class="pred-row"><span class="pred-name">Narrow Brown Leaf Spot</span><div class="pred-bar-wrap"><div class="pred-bar" style="width:9%"></div></div><span class="pred-pct">9%</span></div>
+        <div class="pred-row"><span class="pred-name">Bacterial Leaf Blight</span><div class="pred-bar-wrap"><div class="pred-bar" style="width:3%"></div></div><span class="pred-pct">3%</span></div>
+        <div class="pred-row"><span class="pred-name">Leaf Blast</span><div class="pred-bar-wrap"><div class="pred-bar" style="width:2%"></div></div><span class="pred-pct">2%</span></div>
+        <div class="pred-row"><span class="pred-name">Healthy Rice Leaf</span><div class="pred-bar-wrap"><div class="pred-bar" style="width:1%"></div></div><span class="pred-pct">1%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="card result-card">
+    <div class="card-header">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+        </svg>
+      </div>
+      <div>
+        <div class="card-title">Hasil Diagnosis</div>
+        <div class="card-subtitle">Informasi penyakit, penyebab, dan penanganan</div>
+      </div>
+    </div>
+    <div class="disease-result">
+      <div class="result-empty" id="resultEmpty">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#8aaa95" stroke-width="1">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <p>Upload dan analisis gambar untuk melihat hasil diagnosis</p>
+      </div>
+      <div class="result-content" id="resultContent">
+        <div class="disease-header">
+          <div class="disease-name-wrap">
+            <div class="disease-label">Penyakit Terdeteksi</div>
+            <div class="disease-name">Brown Spot</div>
+            <div class="disease-latin">Cochliobolus miyabeanus</div>
+          </div>
+          <div class="confidence-wrap">
+            <div class="confidence-val">85%</div>
+            <div class="confidence-label">Keyakinan</div>
+            <div class="confidence-bar"><div class="confidence-fill"></div></div>
+          </div>
+        </div>
+        <div class="result-grid">
+          <div class="result-section">
+            <div class="result-section-title">Deskripsi</div>
+            <span class="severity-badge severity-med">Tingkat: Sedang</span>
+            <p>Penyakit bercak coklat pada daun padi yang disebabkan oleh jamur. Bercak berbentuk oval hingga silinder dengan pusat abu-abu dan tepi coklat.</p>
+          </div>
+          <div class="result-section">
+            <div class="result-section-title">Penyebab</div>
+            <p>Jamur <em>Cochliobolus miyabeanus</em>. Berkembang pada kondisi kelembaban tinggi, suhu 25–30°C, dan tanaman kekurangan nutrisi kalium serta silika.</p>
+          </div>
+          <div class="result-section">
+            <div class="result-section-title">Penanganan</div>
+            <ul class="treatment-list">
+              <li>Semprot fungisida berbahan aktif iprodione atau propiconazole</li>
+              <li>Pupuk kalium dan silika untuk memperkuat ketahanan tanaman</li>
+              <li>Kurangi kelembaban dengan pengaturan irigasi</li>
+              <li>Rotasi tanaman pada musim berikutnya</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="card history-card">
+    <div class="card-header">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <div>
+        <div class="card-title">Riwayat Deteksi</div>
+        <div class="card-subtitle">5 deteksi terakhir</div>
+      </div>
+    </div>
+    <div class="history-list">
+      <div class="history-item">
+        <div class="history-thumb">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52b788" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div class="history-info">
+          <div class="history-disease">Brown Spot</div>
+          <div class="history-time">Hari ini, 14:32 · Model 2</div>
+        </div>
+        <span class="history-conf">85%</span>
+      </div>
+      <div class="history-item">
+        <div class="history-thumb">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52b788" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div class="history-info">
+          <div class="history-disease">Leaf Blast</div>
+          <div class="history-time">Hari ini, 13:10 · Model 1</div>
+        </div>
+        <span class="history-conf">91%</span>
+      </div>
+      <div class="history-item">
+        <div class="history-thumb">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52b788" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div class="history-info">
+          <div class="history-disease">Healthy Rice Leaf</div>
+          <div class="history-time">Kemarin, 09:45 · Model 1</div>
+        </div>
+        <span class="history-conf" style="color:#2d6a4f">98%</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  PaddyKaji &copy; 2026 — <span>Tugas Akhir</span> · Sistem Deteksi Penyakit Padi Berbasis Deep Learning
+</footer>
+
+<script>
+  function selectModel(n) {
+    document.getElementById('chip1').classList.toggle('active', n===1);
+    document.getElementById('chip2').classList.toggle('active', n===2);
+  }
+
+  function handleFile(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      document.getElementById('previewImg').src = ev.target.result;
+      document.getElementById('previewImg').style.display = 'block';
+      document.getElementById('previewPlaceholder').style.display = 'none';
+      document.getElementById('previewName').textContent = file.name;
+      document.getElementById('previewArea').classList.add('show');
+      document.getElementById('uploadZone').style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function runAnalysis() {
+    const overlay = document.getElementById('loadingOverlay');
+    overlay.classList.add('show');
+    setTimeout(() => {
+      overlay.classList.remove('show');
+      showResult();
+    }, 1800);
+  }
+
+  function showDemo() {
+    document.getElementById('previewPlaceholder').style.display = 'none';
+    document.getElementById('previewImg').src = 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Oryza_sativa_-_Protective_coloration_of_Paddy.jpg/320px-Oryza_sativa_-_Protective_coloration_of_Paddy.jpg';
+    document.getElementById('previewImg').style.display = 'block';
+    document.getElementById('previewName').textContent = 'demo_daun_padi.jpg';
+    document.getElementById('previewArea').classList.add('show');
+    document.getElementById('uploadZone').style.display = 'none';
+    setTimeout(() => runAnalysis(), 300);
+  }
+
+  function showResult() {
+    document.getElementById('resultEmpty').style.display = 'none';
+    document.getElementById('resultContent').classList.add('show');
+    document.getElementById('topPreds').querySelector('.top-preds-title').style.display = 'none';
+    document.getElementById('predBars').style.display = 'block';
+  }
+</script>
